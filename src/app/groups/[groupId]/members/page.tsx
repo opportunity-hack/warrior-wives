@@ -6,10 +6,11 @@ import { TypographyH3 } from "@/components/ui/typography/h3";
 import UserVerifiedRoute from "@/components/UserVerifiedRoute";
 
 export default async function AllMembers({
-  params,
+  params: paramsPromise,
 }: {
-  params: { groupId: string };
+  params: Promise<{ groupId: string }>;
 }) {
+  const params = await paramsPromise;
   const parsedGroupId = Number(params.groupId);
   const [user, userIsGroupAdmin, groupName] = await Promise.all([
     getUser(),

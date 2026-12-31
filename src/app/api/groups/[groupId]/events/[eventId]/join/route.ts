@@ -54,8 +54,9 @@ export type JoinEventResponseType = {
 
 export async function POST(
   request: Request,
-  { params }: { params: { groupId: string; eventId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; eventId: string }> }
 ) {
+  const params = await paramsPromise;
   const groupId = params.groupId;
   const eventId = params.eventId;
 

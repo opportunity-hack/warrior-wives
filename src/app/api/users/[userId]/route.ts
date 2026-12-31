@@ -19,8 +19,9 @@ function querySelectedUser(userId: string) {
 
 export async function PUT(
   request: Request,
-  { params }: { params: { userId: string } }
+  { params: paramsPromise }: { params: Promise<{ userId: string }> }
 ) {
+  const params = await paramsPromise;
   const body = await request.json();
 
   const session = await auth();

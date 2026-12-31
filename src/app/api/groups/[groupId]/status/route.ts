@@ -4,8 +4,9 @@ import prisma from "@/prisma";
 
 export async function PUT(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   const body = await request.json();
 
   const session = await auth();

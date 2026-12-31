@@ -83,8 +83,9 @@ export type PublicUserResponse = { data?: PublicUserDataType; error?: string };
 
 export async function GET(
   request: Request,
-  { params }: { params: { userId: string } }
+  { params: paramsPromise }: { params: Promise<{ userId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {

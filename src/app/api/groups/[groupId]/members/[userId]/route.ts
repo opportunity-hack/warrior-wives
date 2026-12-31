@@ -18,8 +18,9 @@ async function queryUserIsGroupAdmin(groupId: number, userEmail: string) {
 
 export async function PUT(
   request: Request,
-  { params }: { params: { groupId: string; userId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; userId: string }> }
 ) {
+  const params = await paramsPromise;
   const body = await request.json();
 
   const session = await auth();
@@ -65,8 +66,9 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { groupId: string; userId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; userId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {

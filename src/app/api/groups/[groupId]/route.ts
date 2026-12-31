@@ -82,8 +82,9 @@ export type GroupDataType = NonNullable<ReturnType<typeof parseGroupData>>;
 
 export async function GET(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {
@@ -112,8 +113,9 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {

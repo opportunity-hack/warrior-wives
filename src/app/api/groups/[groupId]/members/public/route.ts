@@ -37,8 +37,9 @@ export type PublicGroupMembers = ReturnType<typeof parseGroupMembers>;
 
 export async function GET(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {
