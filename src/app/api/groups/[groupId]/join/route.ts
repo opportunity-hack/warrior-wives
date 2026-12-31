@@ -28,8 +28,9 @@ export type JoinGroupResponseType = {
 
 export async function POST(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   const groupId = params.groupId;
 
   const session = await auth();

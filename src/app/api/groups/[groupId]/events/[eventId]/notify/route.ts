@@ -31,8 +31,9 @@ function queryEventAttendeesAndOrganizers(eventId: number) {
 
 export async function PUT(
   request: Request,
-  { params }: { params: { groupId: string; eventId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; eventId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {

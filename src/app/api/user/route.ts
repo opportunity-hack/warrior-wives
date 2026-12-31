@@ -50,10 +50,7 @@ function parseUser(user: UserType) {
 
 export type UserDataType = ReturnType<typeof parseUser>;
 
-export async function GET(
-  request: Request,
-  { params }: { params: { groupId: string } }
-) {
+export async function GET(request: Request) {
   const session = await auth();
   const user = session?.user;
   if (!user) {

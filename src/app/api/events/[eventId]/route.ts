@@ -85,8 +85,9 @@ function getAttendeeData(eventId: number, userId: number) {
 
 export async function GET(
   request: Request,
-  { params }: { params: { eventId: string } }
+  { params: paramsPromise }: { params: Promise<{ eventId: string }> }
 ) {
+  const params = await paramsPromise;
   // TODO: get userId from session
   const eventId = Number(params.eventId);
 

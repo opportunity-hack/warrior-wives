@@ -132,8 +132,9 @@ export type SingleEventDataType = ReturnType<typeof parseEvent>;
 
 export async function GET(
   request: Request,
-  { params }: { params: { groupId: string; eventId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; eventId: string }> }
 ) {
+  const params = await paramsPromise;
   const groupId = Number(params.groupId);
   const eventId = Number(params.eventId);
 
@@ -173,8 +174,9 @@ export type SingleEventResponseType = {
 
 export async function PUT(
   request: Request,
-  { params }: { params: { groupId: string; eventId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; eventId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {
@@ -320,8 +322,9 @@ export type UpdateEventResponseType = Event;
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { groupId: string; eventId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string; eventId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {

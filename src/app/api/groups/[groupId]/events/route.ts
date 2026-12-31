@@ -77,8 +77,9 @@ export type GroupEvents = ReturnType<typeof parseGroupEvents>;
 
 export async function GET(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   // if url query string has exclude=eventId, then exclude that event from the response
   // e.g. /api/groups/[groupId]/events?exclude=1
   const eventIdToExclude = request.url.includes("exclude")
@@ -111,8 +112,9 @@ export async function GET(
 
 export async function POST(
   request: Request,
-  { params }: { params: { groupId: string } }
+  { params: paramsPromise }: { params: Promise<{ groupId: string }> }
 ) {
+  const params = await paramsPromise;
   const session = await auth();
   const user = session?.user;
   if (!user) {

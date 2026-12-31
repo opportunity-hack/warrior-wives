@@ -2,11 +2,12 @@ import UserVerifiedRoute from "@/components/UserVerifiedRoute";
 import { SWRProvider } from "@/providers/swrProvider";
 import EventPageClient from "./EventPageClient";
 
-export default function EventPage({
-  params,
+export default async function EventPage({
+  params: paramsPromise,
 }: {
-  params: { groupId: string; eventId: string };
+  params: Promise<{ groupId: string; eventId: string }>;
 }) {
+  const params = await paramsPromise;
   return (
     <UserVerifiedRoute>
       <SWRProvider>
